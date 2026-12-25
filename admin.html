@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<title>Регистратура · Aspan Diagnostic</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='none' stroke='%23167A4C' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<a class="skip" href="#main">К рабочему экрану</a>
+<header class="bar">
+  <p class="brand">Aspan Diagn<span class="ring" aria-hidden="true"></span><span class="sr">o</span>stic <span class="brand-role">регистратура</span></p>
+  <nav class="datenav" aria-label="День">
+    <button class="btn icon" id="date-prev" data-testid="date-prev" type="button" aria-label="Предыдущий день"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+    <h2 class="date" id="date-label" aria-live="polite"></h2>
+    <button class="btn icon" id="date-next" data-testid="date-next" type="button" aria-label="Следующий день"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+    <button class="btn" id="date-today" data-testid="date-today" type="button">Сегодня</button>
+  </nav>
+  <div class="find" id="find-box">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+    <input id="find" data-testid="find" type="search" role="combobox" aria-expanded="false" aria-controls="find-list" aria-autocomplete="list" aria-label="Найти пациента: имя, телефон или номер записи" placeholder="Имя, телефон, номер записи" autocomplete="off" spellcheck="false">
+    <ul id="find-list" class="find-list" role="listbox" aria-label="Найденные записи" hidden></ul>
+  </div>
+  <button class="btn primary call" id="quick-open" data-testid="quick-open" type="button">Записать по звонку</button>
+</header>
+
+<main id="main">
+  <section class="lead" aria-label="Итог дня">
+    <div>
+      <h1 class="headline" id="headline" aria-live="polite"></h1>
+      <p class="how" id="how"></p>
+    </div>
+    <dl class="facts">
+      <div><dt>Записей</dt><dd id="f-count"></dd></div>
+      <div><dt>Загрузка днём</dt><dd id="f-day"></dd></div>
+      <div><dt>Загрузка ночью</dt><dd id="f-night"></dd></div>
+      <div><dt>Выручка дня</dt><dd id="f-revenue"></dd></div>
+      <div class="good"><dt>Заполнено окон на сумму</dt><dd id="f-recovered" data-testid="recovered-sum"></dd></div>
+    </dl>
+  </section>
+
+  <section class="tasks" id="tasks" aria-label="Что сделать"></section>
+
+  <nav class="jump" aria-label="Разделы">
+    <a href="#ribbon-title">Сутки</a><a href="#list-title">Записи</a><a href="#wait-title">Заключения</a><a href="#log-title">Сообщения</a>
+  </nav>
+
+  <section class="ribbon-sec" aria-labelledby="ribbon-title">
+    <div class="sec-head">
+      <h2 id="ribbon-title">Сутки аппарата МРТ</h2>
+      <p class="legend"><span><i class="k free"></i>свободно, нажмите</span><span><i class="k busy"></i>занято</span><span><i class="k wait"></i>ждём ответ</span><span><i class="k shut"></i>закрыто</span><span><i class="k done"></i>прошло</span></p>
+    </div>
+    <div id="ribbon"></div>
+  </section>
+
+  <div class="work">
+    <section aria-labelledby="list-title" class="list-sec">
+      <div class="sec-head"><h2 id="list-title">Записи дня</h2><p class="muted" id="list-note"></p></div>
+      <ul id="list" class="rows"></ul>
+    </section>
+    <div class="side">
+      <section aria-labelledby="wait-title">
+        <div class="sec-head"><h2 id="wait-title" tabindex="-1">Ждут заключения</h2><label class="sla">Срок <select id="sla" data-testid="sla"><option value="180">3 часа</option><option value="360">6 часов</option><option value="720">12 часов</option><option value="1440">сутки</option></select></label></div>
+        <ul id="waiting" class="rows"></ul>
+        <div id="unopened-box"><div class="sec-head"><h2>Отправлены, не открыты</h2></div><ul id="unopened" class="rows"></ul></div>
+      </section>
+      <section aria-labelledby="log-title">
+        <div class="sec-head"><h2 id="log-title">Сообщения пациентам</h2></div>
+        <p class="muted note">Это демо: сообщения не отправляются, здесь виден их текст.</p>
+        <ul id="log" class="rows"></ul>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <p>Демонстрация. Заявки никуда не отправляются, пациенты вымышлены.</p>
+  <p class="foot-actions"><a class="btn" href="index.html">Сайт для пациента</a><button class="btn" id="reset" data-testid="reset" type="button">Сбросить демо</button></p>
+</footer>
+
+<div class="dock"><button class="btn primary" id="quick-open-dock" type="button">Записать по звонку</button></div>
+
+<dialog id="panel" aria-labelledby="panel-title">
+  <div class="panel-head">
+    <button class="btn icon" id="panel-back" data-testid="panel-back" type="button" aria-label="Назад к списку" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+    <h2 id="panel-title" tabindex="-1"></h2>
+    <button class="btn icon" id="panel-close" data-testid="panel-close" type="button" aria-label="Закрыть"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div id="panel-body" class="panel-body"></div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="padding:24px">Рабочее место администратора работает только с включённым JavaScript.</p></noscript>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
